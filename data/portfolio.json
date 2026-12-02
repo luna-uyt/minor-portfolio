@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "updatedAt": null,
+  "updatedAt": "2026-12-02T14:36:05.071Z",
   "projects": [
     {
       "id": "ai-docentacademie",
       "title": "AI Docentacademie",
       "type": "Website",
       "summary": "Een website gemaakt met AI.",
-      "image": "assets/docentacademie.jpg",
+      "image": "assets/uploads/24e6e386d619dc980c1aba5ff5d0dea4ecccae947ead8cebd16f7a0b3730c1da.jpg",
       "imageAlt": "Voorbeeld van de AI Docentacademie website",
       "url": "https://luna-uyt.github.io/ai-docentacademie/#home",
       "opdracht": "",
