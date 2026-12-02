@@ -32,6 +32,8 @@
     publishButton.textContent = working ? 'Bezig met opslaan…' : 'Opslaan en publiceren';
     document.querySelector('#connect-github').hidden = publisher.connected;
     document.querySelector('#disconnect-github').hidden = !publisher.connected;
+    document.querySelector('#disconnect-github').disabled = working;
+    document.querySelector('#connect-github').disabled = working;
     document.querySelector('#refresh-published').disabled = working || connecting;
     restoreButton.hidden = !localDraft || same(localDraft.projects, projects);
     restoreButton.disabled = working;
@@ -86,6 +88,7 @@
     tokenInput.value = '';
     try {
       const result = await publisher.connect(candidate);
+      if (!authDialog.open) { publisher.disconnect(); return; }
       const remote = normalize(result.document.projects);
       // Don't lose a local working copy when connecting halfway through editing.
       const keepCurrent = dirty;
@@ -161,6 +164,7 @@
       const response = await fetch(url, { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(10000) });
       if (response.ok) {
         const document = await response.json();
+        if (lastPublication !== expected) return;
         if (document.updatedAt === expected.document.updatedAt) {
           if (revision === expected.revision && !dirty) {
             projects = normalize(document.projects); published = clone(projects); saveCleanDraft(); render();
